@@ -3,68 +3,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Album | LSAIL</title>
-  <link rel="stylesheet" href="style.css" />
+  {% include head.html title="Album | LSAIL" %}
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-        <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu"
-              onclick="document.querySelector('.mainnav').classList.toggle('open')">Menu</button>
-      <nav class="mainnav">
-        <div class="nav-item">
-          <a href="people.html">People</a>
-          <div class="dropdown">
-            <a href="people.html#professor">Professor</a>
-            <a href="people.html#members">Members</a>
-            <a href="people.html#alumni">Alumni</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="research.html">Research</a>
-          <div class="dropdown">
-            <a href="research.html#overview">Overview</a>
-            <a href="research.html#methods">Methods</a>
-            <a href="research.html#projects">Projects</a>
-            <a href="research.html#links">Links</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="publications.html">Publications</a>
-          <div class="dropdown">
-            <a href="publications.html#journals">Journals</a>
-            <a href="publications.html#conferences">Conferences</a>
-          </div>
-        </div>
-        <div class="nav-item"><a href="news.html">News</a></div>
-        <div class="nav-item"><a href="patents.html">Patents</a></div>
-        <div class="nav-item"><a href="lecture.html">Lecture</a></div>
-        <div class="nav-item active"><a href="album.html">Album</a></div>
-      </nav>
-    </div>
-  </header>
-
-  <section class="pagehero">
-    <h1>Album</h1>
-    <p>Photos and moments from LSAIL — click any photo to enlarge.</p>
-  </section>
+  {% include header.html active="album" %}
+  {% include pagehero.html eyebrow="Album" title="Album" subtitle="Photos and moments from LSAIL — click any photo to enlarge." %}
 
   <main class="container">
-
     <section class="section">
-
       <div class="album-grid">
         {% assign album_items = site.albums | sort: "date" | reverse %}
         {% for photo in album_items %}
-        <a class="album-item" href="{{ photo.image }}"
+        <a class="album-item reveal" href="{{ photo.image }}"
            data-caption="{{ photo.caption | default: photo.description | escape }}">
-          <img src="{{ photo.image }}" alt="{{ photo.alt | default: photo.title }}" />
+          <div class="album-img"><img src="{{ photo.image }}" alt="{{ photo.alt | default: photo.title }}" /></div>
           <div class="album-caption">
             <div class="date">{{ photo.date | date: "%Y-%m-%d" }}</div>
             <h3>{{ photo.title }}</h3>
@@ -72,11 +24,10 @@
           </div>
         </a>
         {% else %}
-        <p>To be updated.</p>
+        <p class="lead">To be updated.</p>
         {% endfor %}
       </div>
     </section>
-
   </main>
 
   <!-- ============================================================
@@ -115,34 +66,6 @@
     })();
   </script>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-          <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-        </div>
-        <p>Life Science and AI Lab<br/>Computational Biology · Life Science · Artificial Intelligence</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>School of Artificial Intelligence<br/>Chonnam National University<br/>Gwangju, Republic of Korea</p>
-        <p><a href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a></p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p>
-          <a href="people.html">People</a><br/>
-          <a href="research.html">Research</a><br/>
-          <a href="publications.html">Publications</a><br/>
-          <a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a>
-        </p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 LSAIL — Life Science and AI Lab. All Rights Reserved.</span>
-      <span>Chonnam National University</span>
-    </div>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>

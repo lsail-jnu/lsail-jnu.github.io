@@ -1,0 +1,9 @@
+<!-- Sub-page hero: {% raw %}{% include pagehero.html eyebrow="..." title="..." subtitle="..." %}{% endraw %} -->
+<section class="pagehero">
+  <div class="pagehero-inner">
+    {% if include.eyebrow %}<p class="kicker">{{ include.eyebrow }}</p>{% endif %}
+    <h1>{{ include.title }}</h1>
+    {% if include.subtitle %}<p>{{ include.subtitle }}</p>{% endif %}
+  </div>
+  <div class="bio3d bio3d--page" data-bio3d="dna-ai" aria-hidden="true"></div>
+</section>

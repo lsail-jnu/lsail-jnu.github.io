@@ -3,57 +3,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research | LSAIL</title>
-  <link rel="stylesheet" href="style.css" />
+  {% include head.html title="Research | LSAIL" %}
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-        <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" class="lsail-logo"/>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu"
-              onclick="document.querySelector('.mainnav').classList.toggle('open')">Menu</button>
-      <nav class="mainnav">
-        <div class="nav-item">
-          <a href="people.html">People</a>
-          <div class="dropdown">
-            <a href="people.html#professor">Professor</a>
-            <a href="people.html#members">Members</a>
-            <a href="people.html#alumni">Alumni</a>
-          </div>
-        </div>
-        <div class="nav-item active">
-          <a href="research.html">Research</a>
-          <div class="dropdown">
-            <a href="research.html#overview">Overview</a>
-            <a href="research.html#methods">Methods</a>
-            <a href="research.html#projects">Projects</a>
-            <a href="research.html#links">Links</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="publications.html">Publications</a>
-          <div class="dropdown">
-            <a href="publications.html#journals">Journals</a>
-            <a href="publications.html#conferences">Conferences</a>
-          </div>
-        </div>
-        <div class="nav-item"><a href="news.html">News</a></div>
-        <div class="nav-item"><a href="patents.html">Patents</a></div>
-        <div class="nav-item"><a href="lecture.html">Lecture</a></div>
-        <div class="nav-item"><a href="album.html">Album</a></div>
-      </nav>
-    </div>
-  </header>
-
-  <section class="pagehero">
-    <h1>Research</h1>
-    <p>AI methods for computational biology and life science.</p>
-  </section>
+  {% include header.html active="research" %}
+  {% include pagehero.html eyebrow="Research" title="Research" subtitle="AI methods for computational biology and life science." %}
 
   <main class="container">
 
@@ -62,13 +16,13 @@
          ============================================================ -->
     <section class="section" id="overview">
       <div class="section-title">
-        <h2>Research Overview</h2>
+        <p class="kicker">Research Overview</p>
       </div>
-      <p>LSAIL investigates AI methods that are biologically grounded, practically useful, and scientifically reliable, while remaining broad enough to address diverse biological and biomedical problems.</p>
+      <p class="overview-text reveal">LSAIL investigates AI methods that are biologically grounded, practically useful, and scientifically reliable, while remaining broad enough to address diverse biological and biomedical problems.</p>
     </section>
 
     <!-- ============================================================
-         [EDIT HERE] METHODS — research areas as cards
+         [EDIT HERE] METHODS — research areas
          - Add / remove / reorder cards as needed
          ============================================================ -->
     <section class="section" id="methods">
@@ -76,22 +30,22 @@
         <h2>Research Areas</h2>
       </div>
       <div class="grid">
-        <div class="card">
+        <div class="card reveal">
           <div class="badge">AREA 01</div>
           <h3>AI for Computational Biology</h3>
           <p>Machine learning methods for understanding biological systems through molecular, cellular, and multi-omics data.</p>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--d:.05s">
           <div class="badge">AREA 02</div>
           <h3>AI for Drug Discovery</h3>
           <p>Computational approaches for molecular discovery, virtual screening, candidate prioritization, and molecular design.</p>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--d:.1s">
           <div class="badge">AREA 03</div>
           <h3>Biology-aware Representation Learning</h3>
           <p>Representations improved by transcriptomics, morphology, and other omics signals.</p>
         </div>
-        <div class="card">
+        <div class="card reveal" style="--d:.15s">
           <div class="badge">AREA 04</div>
           <h3>Multimodal Learning for Life Science</h3>
           <p>AI systems that bridge chemical and biological modalities for translational research.</p>
@@ -106,12 +60,12 @@
       <div class="grid">
         {% assign projects = site.projects | sort: "order" %}
         {% for project in projects %}
-        <div class="card">
+        <div class="card reveal">
           <h3>{{ project.title | escape }}</h3>
           {% if project.description %}<p>{{ project.description | escape | newline_to_br }}</p>{% endif %}
         </div>
         {% else %}
-        <p>To be updated.</p>
+        <p class="lead">To be updated.</p>
         {% endfor %}
       </div>
     </section>
@@ -123,43 +77,27 @@
       <div class="section-title">
         <h2>Resources</h2>
       </div>
-      <ul class="simple-list">
-        <li><a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a></li>
-        <li>TBD — GitHub / code repository</li>
-        <li>TBD — Datasets / benchmarks</li>
-      </ul>
+      <div class="rows">
+        <a class="row" href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">
+          <span class="row-meta">Profile</span>
+          <span class="row-title">Google Scholar</span>
+          <span class="row-end"><span class="arr">↗</span></span>
+        </a>
+        <div class="row">
+          <span class="row-meta">Code</span>
+          <span class="row-title">TBD — GitHub / code repository</span>
+          <span class="row-end"></span>
+        </div>
+        <div class="row">
+          <span class="row-meta">Data</span>
+          <span class="row-title">TBD — Datasets / benchmarks</span>
+          <span class="row-end"></span>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-          <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-        </div>
-        <p>Life Science and AI Lab<br/>Computational Biology · Life Science · Artificial Intelligence</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>School of Artificial Intelligence<br/>Chonnam National University<br/>Gwangju, Republic of Korea</p>
-        <p><a href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a></p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p>
-          <a href="people.html">People</a><br/>
-          <a href="research.html">Research</a><br/>
-          <a href="publications.html">Publications</a><br/>
-          <a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a>
-        </p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 LSAIL — Life Science and AI Lab. All Rights Reserved.</span>
-      <span>Chonnam National University</span>
-    </div>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>

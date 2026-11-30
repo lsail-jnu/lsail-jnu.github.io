@@ -1,68 +1,23 @@
 ---
 ---
+{%- assign pubs_sorted = site.publications | sort: "year" | reverse -%}
+{%- assign news_sorted = site.news | sort: "date" | reverse -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LSAIL | Life Science and AI Lab</title>
-  <meta name="description" content="Life Science and AI Lab (LSAIL) — Chonnam National University. AI for Computational Biology." />
-  <link rel="stylesheet" href="style.css" />
+  {% include head.html title="LSAIL | Life Science and AI Lab" description="Life Science and AI Lab (LSAIL) — Chonnam National University. AI for Computational Biology." %}
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HY3PHBMMT0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HY3PHBMMT0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  gtag('config', 'G-HY3PHBMMT0');
-</script>
+    gtag('config', 'G-HY3PHBMMT0');
+  </script>
 </head>
-<body>
-  <!-- ============================================================
-       SHARED TOP BAR — copy this block to every page, changing only
-       the 'active' class on the current page's nav item
-       ============================================================ -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-        <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu"
-              onclick="document.querySelector('.mainnav').classList.toggle('open')">Menu</button>
-      <nav class="mainnav">
-        <div class="nav-item">
-          <a href="people.html">People</a>
-          <div class="dropdown">
-            <a href="people.html#professor">Professor</a>
-            <a href="people.html#members">Members</a>
-            <a href="people.html#alumni">Alumni</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="research.html">Research</a>
-          <div class="dropdown">
-            <a href="research.html#overview">Overview</a>
-            <a href="research.html#methods">Methods</a>
-            <a href="research.html#projects">Projects</a>
-            <a href="research.html#links">Links</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="publications.html">Publications</a>
-          <div class="dropdown">
-            <a href="publications.html#journals">Journals</a>
-            <a href="publications.html#conferences">Conferences</a>
-          </div>
-        </div>
-        <div class="nav-item"><a href="news.html">News</a></div>
-        <div class="nav-item"><a href="patents.html">Patents</a></div>
-        <div class="nav-item"><a href="lecture.html">Lecture</a></div>
-        <div class="nav-item"><a href="album.html">Album</a></div>
-      </nav>
-    </div>
-  </header>
+<body class="page-home">
+  {% include header.html active="home" %}
 
   <!-- ============================================================
        HERO
@@ -70,144 +25,162 @@
        ============================================================ -->
   <section class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">Chonnam National University</span>
-      <h1>Welcome to Life Science and AI Lab</h1>
-      <p class="lead">At LSAIL, we research and develop artificial intelligence that advances the life sciences and enhances the quality of human life. Our interests span a broad spectrum of AI, ranging from predictive and generative modeling to agentic frameworks built on large language models.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="research.html">Research</a>
-        <a class="btn btn-outline" href="publications.html">Publications</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       RESEARCH AREA — BMIL-style 3-column preview
-       [EDIT HERE] Top-level research areas of the lab
-       ============================================================ -->
-  <section class="preview-band">
-    <div class="section-title">
-      <div class="eyebrow">Research Area</div>
-      <h2>What We Do</h2>
-    </div>
-    <div class="preview-grid">
-      <article class="preview-card">
-        <h3>AI for Drug Discovery</h3>
-        <p>Generative and predictive AI for molecular design, virtual screening, and candidate prioritization.</p>
-        
-      </article>
-
-      <article class="preview-card">
-        <h3>Integrative Data Science</h3>
-        <p>Biological and biomedical data arise from diverse sources and experimental platforms. We study data integration methods that connect heterogeneous datasets and enable comprehensive understanding across modalities and scales.</p>
-        
-      </article>
-
-      <article class="preview-card">
-        <h3>Biology-aware AI</h3>
-        <p>Life science data exist in many different forms. We develop biology-aware AI methods that incorporate biological structure and domain knowledge to build more meaningful, robust, and interpretable models for life science.</p>
-        
-      </article>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ABOUT / FEATURE BLOCK — CICL-style photo + text
-       [EDIT HERE] PI photo + short lab intro
-       ============================================================ -->
-  <div class="container">
-    <section class="section">
-      <div class="section-title">
-        <div class="eyebrow">About the Lab</div>
-        <h2>Computational Approaches for Life Science and Medicine</h2>
-      </div>
-      <div class="feature">
-        <img src="assets/drug.png" alt="AI for drug discovery" />
-        <div>
-          <h3>From Biological Data to Therapeutic Insight</h3>
-          <p>At LSAIL, we develop AI methods for drug discovery and computational biology.
-        Our goal is to turn complex biological and biomedical data into actionable insight
-        for understanding disease and designing better therapeutic strategies.</p>
-          <p>We study predictive and generative models, multimodal data integration, and
-        biology-aware machine learning frameworks that reflect real biological context.
-        Our work spans molecules, cells, patients, and the data that connect them.</p>
-          
+      <div class="hero-text">
+        <p class="kicker reveal">Chonnam National University · School of AI</p>
+        <h1 class="reveal" style="--d:.06s">Welcome to<br class="br-lg" /> <em class="nowrap">Life Science</em><br class="br-lg" /> and AI Lab</h1>
+        <p class="lead reveal" style="--d:.12s">At LSAIL, we research and develop artificial intelligence that advances the life sciences and enhances the quality of human life. Our interests span a broad spectrum of AI, ranging from predictive and generative modeling to agentic frameworks built on large language models.</p>
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-dark" href="research.html">Research</a>
+          <a class="link-arrow" href="publications.html">Publications <span class="arr">→</span></a>
         </div>
       </div>
-    </section>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="bio3d bio3d--hero" data-bio3d="dna-ai"></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- ============================================================
-         JOIN US / RECRUITMENT
-         [EDIT HERE] Welcome message for prospective students
-         ============================================================ -->
-    <section class="section">
-      <div class="section-title">
-        <div class="eyebrow">Join Us</div>
-        <h2>We're Looking for Passionate Students</h2>
-        <p>If you're curious about how AI can accelerate drug discovery and change the way we understand biology — we'd love to hear from you.</p>
+  <!-- ============================================================
+       RESEARCH AREA
+       [EDIT HERE] Top-level research areas of the lab
+       ============================================================ -->
+  <section class="band" id="research-area">
+    <div class="band-inner">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Research Area</p>
+          <h2>What We Do</h2>
+        </div>
+        <a class="link-arrow" href="research.html">All research <span class="arr">→</span></a>
       </div>
-      <div class="feature-band">
-        <p><strong>LSAIL is actively recruiting passionate and curious students</strong> — graduate (M.S. / Ph.D.) and undergraduate researchers — who want to work at the frontier of AI, drug discovery, and computational biology.</p>
-        <p> Students from <strong>computer science, AI, chemistry, biology, pharmacy, statistics, mathmatics </strong> and related areas are all welcome</p>
-        <p>What you'll do here:</p>
-        <p>• Work on real, publishable problems in AI-driven drug discovery and computational biology<br/>
-           • Learn deep learning, bio &amp; cheminformatics, and biology-aware modeling</p>
-        <p><strong>Interested?</strong> Just send your CV and your interests <a href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a></p>
-        <p>Currently, there is no vacant position for foreign students.</p>
+      <div class="areas">
+        <article class="area reveal">
+          <span class="idx">01</span>
+          <h3>AI for Drug Discovery</h3>
+          <p>Generative and predictive AI for molecular design, virtual screening, and candidate prioritization.</p>
+        </article>
+        <article class="area reveal" style="--d:.08s">
+          <span class="idx">02</span>
+          <h3>Integrative Data Science</h3>
+          <p>Biological and biomedical data arise from diverse sources and experimental platforms. We study data integration methods that connect heterogeneous datasets and enable comprehensive understanding across modalities and scales.</p>
+        </article>
+        <article class="area reveal" style="--d:.16s">
+          <span class="idx">03</span>
+          <h3>Biology-aware AI</h3>
+          <p>Life science data exist in many different forms. We develop biology-aware AI methods that incorporate biological structure and domain knowledge to build more meaningful, robust, and interpretable models for life science.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="section-title">
-        <div class="eyebrow">News</div>
-        <h2>Recent News</h2>
-        <p>Latest updates from the lab.</p>
+  <!-- ============================================================
+       ABOUT — photo + text
+       [EDIT HERE] Short lab intro
+       ============================================================ -->
+  <section class="band" id="about">
+    <div class="band-inner">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">About the Lab</p>
+          <h2>Computational Approaches for Life Science and Medicine</h2>
+        </div>
       </div>
-      <div class="news-list" id="recent-news">
-        {% assign recent_news = site.news | sort: "date" | reverse %}
-        {% for item in recent_news limit: 5 %}
+      <div class="feature reveal">
+        <figure class="feature-media"><img src="assets/drug.png" alt="AI for drug discovery" /></figure>
+        <div class="feature-body">
+          <h3>From Biological Data to Therapeutic Insight</h3>
+          <p>At LSAIL, we develop AI methods for drug discovery and computational biology.
+            Our goal is to turn complex biological and biomedical data into actionable insight
+            for understanding disease and designing better therapeutic strategies.</p>
+          <p>We study predictive and generative models, multimodal data integration, and
+            biology-aware machine learning frameworks that reflect real biological context.
+            Our work spans molecules, cells, patients, and the data that connect them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SELECTED PUBLICATIONS (latest 4, automatic)
+       ============================================================ -->
+  <section class="band" id="selected-publications">
+    <div class="band-inner">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Publications</p>
+          <h2>Recent Papers</h2>
+        </div>
+        <a class="link-arrow" href="publications.html">All publications <span class="arr">→</span></a>
+      </div>
+      <div class="rows reveal">
+        {%- for pub in pubs_sorted limit: 4 -%}
+        {%- if pub.link and pub.link != "" -%}<a class="row" href="{{ pub.link }}">{%- else -%}<div class="row">{%- endif -%}
+          <span class="row-meta">{{ pub.year }}</span>
+          <span>
+            <span class="row-title">{{ pub.title }}</span>
+            <span class="row-sub" style="display:block"><em>{{ pub.venue }}</em></span>
+          </span>
+          <span class="row-end">{% if pub.link and pub.link != "" %}<span class="arr">↗</span>{% endif %}</span>
+        {%- if pub.link and pub.link != "" -%}</a>{%- else -%}</div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       JOIN US / RECRUITMENT
+       [EDIT HERE] Welcome message for prospective students
+       ============================================================ -->
+  <section class="band" id="join">
+    <div class="band-inner">
+      <div class="join reveal">
+        <div class="join-intro">
+          <p class="kicker">Join Us</p>
+          <h2>We're Looking for Passionate Students</h2>
+          <p>If you're curious about how AI can accelerate drug discovery and change the way we understand biology — we'd love to hear from you.</p>
+        </div>
+        <div class="join-body">
+          <p><strong>LSAIL is actively recruiting passionate and curious students</strong> — graduate (M.S. / Ph.D.) and undergraduate researchers — who want to work at the frontier of AI, drug discovery, and computational biology.</p>
+          <p>Students from computer science, AI, chemistry, biology, pharmacy, statistics, mathematics and related areas are all welcome.</p>
+          <h4>What you'll do here</h4>
+          <ul class="dash-list">
+            <li>Work on real, publishable problems in AI-driven drug discovery and computational biology</li>
+            <li>Learn deep learning, bio &amp; cheminformatics, and biology-aware modeling</li>
+          </ul>
+          <p style="margin-top:24px"><strong>Interested?</strong> Just send your CV and your interests.</p>
+          <a class="btn btn-dark" href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a>
+          <p class="join-note" style="margin-top:18px">Currently, there is no vacant position for foreign students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RECENT NEWS
+       ============================================================ -->
+  <section class="band" id="news">
+    <div class="band-inner">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">News</p>
+          <h2>Recent News</h2>
+        </div>
+        <a class="link-arrow" href="news.html">View all news <span class="arr">→</span></a>
+      </div>
+      <div class="news-list reveal" id="recent-news">
+        {% for item in news_sorted limit: 5 %}
         <article class="news-item">
           <div class="date">{{ item.date | date: "%Y-%m-%d" }}</div>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.summary | default: item.content | strip_html | truncate: 180 }}</p>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.summary | default: item.content | strip_html | truncate: 180 }}</p>
+          </div>
         </article>
         {% endfor %}
       </div>
-      <p style="text-align:center; margin-top:24px;"><a href="news.html">View all news →</a></p>
-    </section>
-  </div>
-
-  <!-- ============================================================
-       SHARED FOOTER — copy this block verbatim to every page
-       ============================================================ -->
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-          <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-        </div>
-        <p>Life Science and AI Lab<br/>Computational Biology · Life Science · Artificial Intelligence</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>School of Artificial Intelligence<br/>Chonnam National University<br/>Gwangju, Republic of Korea</p>
-        <p><a href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a></p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p>
-          <a href="people.html">People</a><br/>
-          <a href="research.html">Research</a><br/>
-          <a href="publications.html">Publications</a><br/>
-          <a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a>
-        </p>
-      </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 LSAIL — Life Science and AI Lab. All Rights Reserved.</span>
-      <span>Chonnam National University</span>
-    </div>
-  </footer>
+  </section>
 
+  {% include footer.html %}
 </body>
 </html>

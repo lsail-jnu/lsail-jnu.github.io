@@ -3,57 +3,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Publications | LSAIL</title>
-  <link rel="stylesheet" href="style.css" />
+  {% include head.html title="Publications | LSAIL" %}
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-        <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu"
-              onclick="document.querySelector('.mainnav').classList.toggle('open')">Menu</button>
-      <nav class="mainnav">
-        <div class="nav-item">
-          <a href="people.html">People</a>
-          <div class="dropdown">
-            <a href="people.html#professor">Professor</a>
-            <a href="people.html#members">Members</a>
-            <a href="people.html#alumni">Alumni</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="research.html">Research</a>
-          <div class="dropdown">
-            <a href="research.html#overview">Overview</a>
-            <a href="research.html#methods">Methods</a>
-            <a href="research.html#projects">Projects</a>
-            <a href="research.html#links">Links</a>
-          </div>
-        </div>
-        <div class="nav-item active">
-          <a href="publications.html">Publications</a>
-          <div class="dropdown">
-            <a href="publications.html#journals">Journals</a>
-            <a href="publications.html#conferences">Conferences</a>
-          </div>
-        </div>
-        <div class="nav-item"><a href="news.html">News</a></div>
-        <div class="nav-item"><a href="patents.html">Patents</a></div>
-        <div class="nav-item"><a href="lecture.html">Lecture</a></div>
-        <div class="nav-item"><a href="album.html">Album</a></div>
-      </nav>
-    </div>
-  </header>
-
-  <section class="pagehero">
-    <h1>Publications</h1>
-    <p>Selected publications from LSAIL.</p>
-  </section>
+  {% include header.html active="publications" %}
+  {% include pagehero.html eyebrow="Publications" title="Publications" subtitle="Selected publications from LSAIL." %}
 
   <main class="container">
 
@@ -64,21 +18,22 @@
       {% assign journals = site.publications | where: "publication_type", "journal" | sort: "year" | reverse %}
       {% assign journal_years = journals | group_by: "year" %}
       {% for year_group in journal_years %}
-      <div class="section" id="year-{{ year_group.name }}">
-        <h2 style="font-size:1.4rem">{{ year_group.name }}</h2>
-        <ol class="pubs">
+      <div class="year-group reveal" id="year-{{ year_group.name }}">
+        <div class="year-label"><span>{{ year_group.name }}</span><small>{{ year_group.size }} paper{% if year_group.size > 1 %}s{% endif %}</small></div>
+        <ol class="pub-list">
           {% assign year_pubs = year_group.items | sort: "order" %}
           {% for pub in year_pubs %}
-          <li>
-            <strong>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</strong><br/>
-            {{ pub.authors }}<br/>
-            {{ pub.venue }}
+          <li class="pub-item">
+            <h3>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+            <p class="pub-authors">{{ pub.authors | replace: "Hyunho Kim", "<strong>Hyunho Kim</strong>" }}</p>
+            <p class="pub-venue">{{ pub.venue }}</p>
+            {% if pub.link and pub.link != "" %}<a class="pub-link" href="{{ pub.link }}" aria-label="Open paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>{% endif %}
           </li>
           {% endfor %}
         </ol>
       </div>
       {% else %}
-      <p>To be updated.</p>
+      <p class="lead">To be updated.</p>
       {% endfor %}
     </section>
 
@@ -89,57 +44,33 @@
       {% assign conferences = site.publications | where: "publication_type", "conference" | sort: "year" | reverse %}
       {% assign conference_years = conferences | group_by: "year" %}
       {% for year_group in conference_years %}
-      <div class="section" id="conference-year-{{ year_group.name }}">
-        <h2 style="font-size:1.4rem">{{ year_group.name }}</h2>
-        <ol class="pubs">
+      <div class="year-group reveal" id="conference-year-{{ year_group.name }}">
+        <div class="year-label"><span>{{ year_group.name }}</span><small>{{ year_group.size }} paper{% if year_group.size > 1 %}s{% endif %}</small></div>
+        <ol class="pub-list">
           {% assign year_pubs = year_group.items | sort: "order" %}
           {% for pub in year_pubs %}
-          <li>
-            <strong>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</strong><br/>
-            {{ pub.authors }}<br/>
-            {{ pub.venue }}
+          <li class="pub-item">
+            <h3>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+            <p class="pub-authors">{{ pub.authors | replace: "Hyunho Kim", "<strong>Hyunho Kim</strong>" }}</p>
+            <p class="pub-venue">{{ pub.venue }}</p>
+            {% if pub.link and pub.link != "" %}<a class="pub-link" href="{{ pub.link }}" aria-label="Open paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>{% endif %}
           </li>
           {% endfor %}
         </ol>
       </div>
       {% else %}
-      <p>To be updated.</p>
+      <p class="lead">To be updated.</p>
       {% endfor %}
     </section>
 
     <section class="section">
-      <p>Full publication list: <a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a></p>
+      <div class="note-line">
+        <p>Full publication list</p>
+        <a class="link-arrow" href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar <span class="arr">↗</span></a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="assets/cnu-logotype.png" alt="Chonnam National University" />
-          <img src="assets/LSAIL_logo.png" alt="LSAIL-JNU" />
-        </div>
-        <p>Life Science and AI Lab<br/>Computational Biology · Life Science · Artificial Intelligence</p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>School of Artificial Intelligence<br/>Chonnam National University<br/>Gwangju, Republic of Korea</p>
-        <p><a href="mailto:hyunhokim@jnu.ac.kr">hyunhokim@jnu.ac.kr</a></p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p>
-          <a href="people.html">People</a><br/>
-          <a href="research.html">Research</a><br/>
-          <a href="publications.html">Publications</a><br/>
-          <a href="https://scholar.google.com/citations?user=aBa2GYMAAAAJ&hl=ko">Google Scholar</a>
-        </p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 LSAIL — Life Science and AI Lab. All Rights Reserved.</span>
-      <span>Chonnam National University</span>
-    </div>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>

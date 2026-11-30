@@ -31,4 +31,13 @@ the public website automatically.
 Images selected in People and Album can be uploaded through the editor. New
 uploads are stored under `assets/uploads`.
 
-The existing GitHub Pages address and visual design do not need to change.
+The existing GitHub Pages address does not need to change.
+
+## Design files
+
+- `style.css`: the whole visual theme (white background, ink type, one muted green accent).
+- `_includes/head.html`, `_includes/header.html`, `_includes/footer.html`, `_includes/pagehero.html`:
+  shared page parts. Edit the menu or footer once here and every page updates.
+- `assets/js/bio3d.js`: the rotating 3D DNA helix (three.js, loaded from a CDN).
+  Any element with `data-bio3d="dna"` gets one.
+- `assets/js/site.js`: mobile menu and scroll fade-in.

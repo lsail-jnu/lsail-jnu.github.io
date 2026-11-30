@@ -1,0 +1,51 @@
+<!-- ============================================================
+     SHARED TOP BAR — used by every page via
+     {% raw %}{% include header.html active="people" %}{% endraw %}
+     (active: home | people | research | publications | news | patents | lecture | album)
+     ============================================================ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand-wrap" aria-label="LSAIL home">
+      <img class="brand-cnu" src="assets/cnu-logotype.png" alt="Chonnam National University" />
+      <span class="brand-divider" aria-hidden="true"></span>
+      <img class="brand-lsail" src="assets/LSAIL_logo.png" alt="LSAIL — Life Science and AI Lab" />
+    </a>
+
+    <nav class="mainnav" id="mainnav" aria-label="Main">
+      <div class="nav-item{% if include.active == 'home' %} active{% endif %}"><a href="index.html">Home</a></div>
+      <div class="nav-item{% if include.active == 'people' %} active{% endif %}">
+        <a href="people.html">People<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="dropdown">
+          <a href="professor.html">Professor</a>
+          <a href="people.html#members">Members</a>
+          <a href="people.html#alumni">Alumni</a>
+        </div>
+      </div>
+      <div class="nav-item{% if include.active == 'research' %} active{% endif %}">
+        <a href="research.html">Research<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="dropdown">
+          <a href="research.html#overview">Overview</a>
+          <a href="research.html#methods">Methods</a>
+          <a href="research.html#projects">Projects</a>
+          <a href="research.html#links">Links</a>
+        </div>
+      </div>
+      <div class="nav-item{% if include.active == 'publications' %} active{% endif %}">
+        <a href="publications.html">Publications<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="dropdown">
+          <a href="publications.html#journals">Journals</a>
+          <a href="publications.html#conferences">Conferences</a>
+        </div>
+      </div>
+      <div class="nav-item{% if include.active == 'news' %} active{% endif %}"><a href="news.html">News</a></div>
+      <div class="nav-item{% if include.active == 'patents' %} active{% endif %}"><a href="patents.html">Patents</a></div>
+      <div class="nav-item{% if include.active == 'lecture' %} active{% endif %}"><a href="lecture.html">Lecture</a></div>
+      <div class="nav-item{% if include.active == 'album' %} active{% endif %}"><a href="album.html">Album</a></div>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="btn btn-dark btn-sm" href="index.html#join">Join Us</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
