@@ -1,7 +1,8 @@
 ---
 group: alumni
 name: Yedam Lim
-badge: UNDERGRAD
-research: ""
+badge: ""
+research: 2026.07-2026.12
+phone: ""
 order: 2
 ---
