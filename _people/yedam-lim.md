@@ -2,7 +2,6 @@
 group: alumni
 name: Yedam Lim
 badge: UNDERGRAD
-image: /assets/ydlim.jpg
-research: Multimodal AI for drug discovery
+research: ""
 order: 2
 ---
