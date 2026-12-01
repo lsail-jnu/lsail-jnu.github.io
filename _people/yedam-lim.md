@@ -1,5 +1,5 @@
 ---
-group: member
+group: alumni
 name: Yedam Lim
 badge: UNDERGRAD
 image: /assets/ydlim.jpg
