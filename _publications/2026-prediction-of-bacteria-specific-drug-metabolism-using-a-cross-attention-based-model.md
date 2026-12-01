@@ -9,7 +9,7 @@ authors: >-
   Shin*
 bold_authors:
   - Hyunho Kim
-venue: Briefings in Bioinformatics, 27(5), 2026, bbag578 (JCR < 5%)
+venue: Briefings in Bioinformatics, 27(5), bbag578 (2026) (JCR < 5%)
 link: https://academic.oup.com/bib/article/27/5/bbag578/8936823
 order: 1
 ---
