@@ -1,0 +1,13 @@
+{%- comment -%}
+  Author line for one publication. Names listed in the CMS field
+  "Bold authors" (bold_authors) are shown in bold.
+  Usage (in publications.html): include pub-authors.html pub=pub
+{%- endcomment -%}
+{%- assign authors_html = include.pub.authors -%}
+{%- for name in include.pub.bold_authors -%}
+  {%- if name != "" -%}
+    {%- assign bold_name = "<strong>" | append: name | append: "</strong>" -%}
+    {%- assign authors_html = authors_html | replace: name, bold_name -%}
+  {%- endif -%}
+{%- endfor -%}
+<p class="pub-authors">{{ authors_html }}</p>

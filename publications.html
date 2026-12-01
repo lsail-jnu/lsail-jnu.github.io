@@ -25,7 +25,7 @@
           {% for pub in year_pubs %}
           <li class="pub-item">
             <h3>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-            <p class="pub-authors">{{ pub.authors | replace: "Hyunho Kim", "<strong>Hyunho Kim</strong>" }}</p>
+            {% include pub-authors.html pub=pub %}
             <p class="pub-venue">{{ pub.venue }}</p>
             {% if pub.link and pub.link != "" %}<a class="pub-link" href="{{ pub.link }}" aria-label="Open paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>{% endif %}
           </li>
@@ -51,7 +51,7 @@
           {% for pub in year_pubs %}
           <li class="pub-item">
             <h3>{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-            <p class="pub-authors">{{ pub.authors | replace: "Hyunho Kim", "<strong>Hyunho Kim</strong>" }}</p>
+            {% include pub-authors.html pub=pub %}
             <p class="pub-venue">{{ pub.venue }}</p>
             {% if pub.link and pub.link != "" %}<a class="pub-link" href="{{ pub.link }}" aria-label="Open paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a>{% endif %}
           </li>

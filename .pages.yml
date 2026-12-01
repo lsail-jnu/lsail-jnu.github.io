@@ -218,6 +218,11 @@ content:
         label: Authors
         type: text
         required: true
+      - name: bold_authors
+        label: Bold authors (굵게 표시할 저자)
+        type: string
+        list: true
+        description: "Names to show in bold on the Publications page. Type each name exactly as it appears in Authors, e.g. Hyunho Kim. / Authors에 적힌 그대로 입력하세요. 여러 명이면 항목을 추가하세요."
       - name: venue
         label: Journal or conference
         type: text
