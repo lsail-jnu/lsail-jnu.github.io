@@ -9,6 +9,6 @@ authors: >-
   Jeong, Seon-Min Lee, Jong-Hwan Kim*, Myung-Gyun Gang*
 bold_authors:
   - Hyunho Kim
-venue: Accepted, Journal of Cheminformatics (JCR < 10%)
+venue: In Press, Journal of Cheminformatics (JCR < 10%)
 order: 1
 ---
