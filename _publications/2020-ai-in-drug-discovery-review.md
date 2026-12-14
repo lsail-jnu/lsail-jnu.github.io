@@ -9,5 +9,5 @@ bold_authors:
   - Hyunho Kim
 venue: Biotechnology and Bioprocess Engineering 25(6), 895–930 (2020) (우수논문상 수상)
 link: https://pubmed.ncbi.nlm.nih.gov/33437151/
-order: 2
+order: 1
 ---
