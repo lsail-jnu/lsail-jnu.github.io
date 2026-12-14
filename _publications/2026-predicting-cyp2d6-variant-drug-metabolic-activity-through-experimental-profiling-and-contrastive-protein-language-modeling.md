@@ -1,6 +1,6 @@
 ---
 publication_type: journal
-year: 2027
+year: 2026
 title: >-
   Predicting CYP2D6 variant–drug metabolic activity through experimental
   profiling and contrastive protein language modeling
@@ -9,6 +9,7 @@ authors: >-
   Jeong, Seon-Min Lee, Jong-Hwan Kim*, Myung-Gyun Gang*
 bold_authors:
   - Hyunho Kim
-venue: In Press, Journal of Cheminformatics (JCR < 10%)
+venue: Journal of Cheminformatics , 18(204) (JCR < 10%)
+link: https://link.springer.com/article/10.1186/s13321-026-01347-7
 order: 1
 ---
