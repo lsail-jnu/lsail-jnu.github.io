@@ -9,5 +9,5 @@ bold_authors:
   - Hyunho Kim
 venue: Nature Communications 16(1), 5628 (2025) (IF 15.7, 한빛사 등재)
 link: https://www.nature.com/articles/s41467-025-60763-9
-order: 1
+order: 2
 ---
