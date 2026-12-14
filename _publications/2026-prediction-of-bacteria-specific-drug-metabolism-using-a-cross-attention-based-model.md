@@ -11,5 +11,5 @@ bold_authors:
   - Hyunho Kim
 venue: Briefings in Bioinformatics 27(5), bbag578 (2026) (JCR < 5%)
 link: https://academic.oup.com/bib/article/27/5/bbag578/8936823
-order: 1
+order: 2
 ---
