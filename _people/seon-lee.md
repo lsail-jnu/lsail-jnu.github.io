@@ -1,8 +1,8 @@
 ---
 group: member
-name: Seon Lee
+name: Seeon Lee
 badge: UNDERGRAD
-image: /assets/uploads/solee.jpg
+image: /assets/uploads/seeon.jpg
 research: AI-guided peptide drug discovery
 order: 4
 ---
