@@ -362,13 +362,24 @@ content:
         type: string
         required: true
       - name: image
-        label: Photo
+        label: Cover photo (대표 사진)
         type: image
         required: true
+        description: "Shown first. / 맨 처음 보이는 사진입니다."
         options:
           path: assets/uploads
           rename: safe
           categories: [image]
+      - name: images
+        label: More photos (추가 사진)
+        type: image
+        description: "Optional. Pick several photos; visitors flip through them with the arrows, after the cover photo. / 여러 장을 고를 수 있습니다. 대표 사진 다음에 화살표로 넘겨 봅니다."
+        options:
+          path: assets/uploads
+          rename: safe
+          categories: [image]
+          multiple: true
+          unique: true
       - name: alt
         label: Alternative text
         type: string
