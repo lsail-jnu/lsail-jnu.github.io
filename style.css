@@ -1046,7 +1046,18 @@ a.row:hover .row-end .arr { transform: translate(2px, -2px); color: var(--accent
 }
 .lightbox.open { display: flex; }
 .lightbox.is-multi { padding: 40px 96px; }
-.lightbox img { max-width: 100%; max-height: 84vh; border-radius: 4px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.35); cursor: default; }
+/* Every enlarged photo sits in the same fixed 3:2 frame, scaled up or down to fit
+   (never cropped), so photos of different sizes don't make the view jump around. */
+.lightbox img {
+  width: min(100%, 1200px, calc(84vh * 1.5));
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: contain;
+  background: var(--bg-soft);
+  border-radius: 4px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
 .lightbox .lightbox-nav {
   position: absolute;
   top: 50%;
@@ -1078,6 +1089,8 @@ a.row:hover .row-end .arr { transform: translate(2px, -2px); color: var(--accent
 @media (max-width: 680px) {
   .lightbox,
   .lightbox.is-multi { padding: 64px 12px; }
+  /* phones: a taller 4:5 frame suits both portrait and landscape photos */
+  .lightbox img { width: min(100%, calc((100vh - 170px) * 0.8)); aspect-ratio: 4 / 5; }
   .lightbox .lightbox-nav { width: 40px; height: 40px; background: rgba(255, 255, 255, 0.9); }
   .lightbox .lightbox-prev { left: 8px; }
   .lightbox .lightbox-next { right: 8px; }
